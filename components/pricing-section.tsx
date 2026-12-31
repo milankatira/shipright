@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Check, Star } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from './ui/button';
+
 function PricingSection() {
     return (
         <section id="pricing" className="py-32 relative overflow-hidden">
@@ -23,8 +25,8 @@ function PricingSection() {
                             delay: i * 0.2,
                         }}
                         style={{
-                            left: `${Math.random() * 100}%`,
-                            top: `${Math.random() * 100}%`,
+                            left: `${(i * 37) % 100}%`,
+                            top: `${(i * 61 + 13) % 100}%`,
                         }}
                     />
                 ))}
@@ -145,11 +147,14 @@ function PricingSection() {
                         transition={{ type: "spring", stiffness: 400, damping: 17 }}
                     >
                         <Button
+                            asChild
                             size="lg"
                             className="bg-gradient-to-r from-black to-gray-800 text-white hover:opacity-90 shadow-lg"
                         >
-                            Get Started Now
-                            <ArrowRight className="ml-2 h-5 w-5" />
+                            <Link href="/dashboard">
+                                Get Started Now
+                                <ArrowRight className="ml-2 h-5 w-5" />
+                            </Link>
                         </Button>
                         <p className="mt-4 text-sm text-gray-500">Join thousands of happy users today</p>
                     </motion.div>

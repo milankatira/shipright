@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import React, { useState } from 'react'
 import {motion} from 'framer-motion';
-import { CheckCheck, Menu, ThumbsUp, X } from 'lucide-react';
-import { SignedIn, SignedOut } from '@clerk/nextjs';
+import { CheckCheck, Menu, X } from 'lucide-react';
+import { SignedIn, SignedOut, SignInButton } from '@clerk/nextjs';
 import { Button } from './ui/button';
 
 const Navbar = () => {
@@ -22,22 +22,20 @@ const Navbar = () => {
                         <span className="font-bold text-xl text-gray-900">shipright</span>
                     </Link>
                     <nav className={`${isMenuOpen ? 'flex' : 'hidden'} md:flex absolute md:relative top-16 md:top-0 left-0 right-0 bg-white md:bg-transparent flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-8 p-4 md:p-0 border-b md:border-0`}>
-                        <Link href="#features" className="text-gray-600 hover:text-gray-900">Features</Link>
-                        <Link href="#pricing" className="text-gray-600 hover:text-gray-900">Pricing</Link>
+                        <Link href="/#features" className="text-gray-600 hover:text-gray-900">Features</Link>
+                        <Link href="/#pricing" className="text-gray-600 hover:text-gray-900">Pricing</Link>
                         <Link href="#" className="text-gray-600 hover:text-gray-900">Blog</Link>
                     </nav>
                     <div className="flex items-center space-x-4">
                         <SignedOut>
-                            <Button variant="ghost" className="hidden md:inline-flex">
-                                <Link href={'/sign-in'}>
-                                    Log in
-                                </Link>
-                            </Button>
-                            <Link href={'/sign-in'}>
+                            <SignInButton forceRedirectUrl="/dashboard">
+                                <Button variant="ghost" className="hidden md:inline-flex">Log in</Button>
+                            </SignInButton>
+                            <SignInButton forceRedirectUrl="/dashboard">
                                 <Button className="bg-gray-900 text-white hover:bg-gray-800">
                                     Collect Feedback For Free
                                 </Button>
-                            </Link>
+                            </SignInButton>
                         </SignedOut>
                         <SignedIn>
                             <Link href={'/dashboard'}>

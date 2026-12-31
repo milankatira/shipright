@@ -7,7 +7,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog"
-import { SignedIn, SignedOut, SignInButton, SignUp, UserButton } from "@clerk/nextjs"
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs"
 
 interface AuthModalProps {
     isOpen: boolean
@@ -30,16 +30,6 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
                 <SignedIn>
                     <UserButton />
                 </SignedIn>
-                {/* <SignUp
-                    afterSignUpUrl="/dashboard"
-                    redirectUrl="/dashboard"
-                    appearance={{
-                        elements: {
-                            rootBox: "mx-auto",
-                            card: "shadow-none",
-                        }
-                    }}
-                /> */}
             </DialogContent>
         </Dialog>
     )

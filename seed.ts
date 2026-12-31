@@ -3,12 +3,14 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-    const userId = "cm5fdhbj00008aq1a13oa27vf"; // Replace with your actual user ID  
+    // Your Clerk user id, e.g. SEED_USER_ID=user_abc123 yarn seed
+    const userId = process.env.SEED_USER_ID;
+    if (!userId) throw new Error("Set SEED_USER_ID to your Clerk user id");
 
     // Create a Post
     const post = await prisma.post.create({
         data: {
-            url: "https://example.com/my-post",
+            url: "my-first-post",
             published: true,
             theme: "CYBERPUNK",
             authorId: userId,

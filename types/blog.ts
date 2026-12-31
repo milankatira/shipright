@@ -9,10 +9,10 @@ export type Author = {
 export type Blog = {
   _id: number;
   title: string;
-  slug?: any;
+  slug?: unknown;
   metadata?: string;
   body?: string;
-  mainImage?: any;
+  mainImage?: unknown;
   author?: Author;
   tags?: string[];
   publishedAt?: string;
