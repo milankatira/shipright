@@ -3,88 +3,14 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Button } from "@/components/ui/button"
-import { ArrowRight, ThumbsUp, Zap, Users, TrendingUp, BarChart, Check, Menu, Star, X, ArrowRightIcon, ChevronUp, CheckCheck } from 'lucide-react'
+import { ArrowRight, Zap, Users, TrendingUp, BarChart, Check, Menu, X, ArrowRightIcon, ChevronUp, CheckCheck } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import AnimatedShinyText from '@/components/ui/animated-shiny-text'
-import { SignedIn, SignedOut, SignInButton, } from '@clerk/nextjs'
-import { SignIn } from '@clerk/nextjs';
+import { SignedIn, SignedOut, SignInButton } from '@clerk/nextjs'
 import { StartupRealitySection } from '@/components/startup-reality-section'
 import PricingSection from '@/components/pricing-section'
-const themeStyles = {
-  LIGHT: {
-    background: "bg-gray-50",
-    container: "bg-white/80 border border-gray-100",
-    input: "bg-white ring-gray-300 text-gray-900",
-    button: "bg-indigo-500 hover:bg-indigo-600 text-white",
-    text: "text-gray-800",
-    secondaryText: "text-gray-600",
-    upvoteButton: {
-      default: "bg-white text-gray-800 border-gray-300 hover:bg-gray-100",
-      active: "bg-indigo-500 text-white font-bold"
-    }
-  },
-  DARK: {
-    background: "bg-[#191e24]",
-    container: "bg-[#1d232a]/80 border-0",
-    input: "bg-[#1d232a] text-gray-100 placeholder-gray-500 ring-0",
-    button: "bg-[#7480ff] hover:bg-[#5b6af7] text-black",
-    text: "text-gray-100",
-    secondaryText: "text-gray-400",
-    upvoteButton: {
-      default: "bg-[#25262b] hover:bg-[#2c2d33] text-gray-400 border-0",
-      active: "bg-[#7480ff] text-black border-0 font-bold"
-    }
-  },
-  CUPCAKE: {
-    background: "bg-[#faf7f7]",
-    container: "bg-white shadow-sm border-0",
-    input: "bg-white ring-1 ring-gray-200 text-gray-800 placeholder-gray-400",
-    button: "bg-[#75CDCD] hover:bg-[#65bdbd] text-white",
-    text: "text-gray-800",
-    secondaryText: "text-gray-500",
-    upvoteButton: {
-      default: "bg-white shadow-sm hover:shadow rounded-xl",
-      active: "bg-[#75CDCD] text-white font-bold"
-    }
-  },
-  RETRO: {
-    background: "bg-amber-50",
-    container: "bg-white/80 border border-amber-100",
-    input: "bg-white ring-amber-200 text-gray-900",
-    button: "bg-amber-600 hover:bg-amber-700 text-white",
-    text: "text-gray-800",
-    secondaryText: "text-amber-800",
-    upvoteButton: {
-      default: "bg-amber-200 hover:bg-amber-300 text-amber-800",
-      active: "bg-amber-600 text-white font-bold"
-    }
-  },
-  AQUA: {
-    background: "bg-cyan-50",
-    container: "bg-white/80 border border-cyan-100",
-    input: "bg-white ring-cyan-200 text-gray-900",
-    button: "bg-cyan-600 hover:bg-cyan-700 text-white",
-    text: "text-gray-800",
-    secondaryText: "text-cyan-800",
-    upvoteButton: {
-      default: "bg-cyan-200 hover:bg-cyan-300 text-cyan-800",
-      active: "bg-cyan-600 text-white font-bold"
-    }
-  },
-  CYBERPUNK: {
-    background: "bg-violet-900",
-    container: "bg-violet-800/80 border border-violet-600",
-    input: "bg-violet-900 ring-violet-600 text-violet-50",
-    button: "bg-purple-500 hover:bg-purple-600 text-white",
-    text: "text-violet-50",
-    secondaryText: "text-violet-300",
-    upvoteButton: {
-      default: "bg-violet-700 hover:bg-violet-800 text-violet-300",
-      active: "bg-purple-500 text-white font-bold"
-    }
-  }
-} as const;
+
 const BackgroundGrid = () => {
   return (
     <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#8882_1px,transparent_1px),linear-gradient(to_bottom,#8882_1px,transparent_1px)] bg-[size:14px_24px]">
@@ -139,17 +65,13 @@ export default function LandingPage() {
         <BackgroundGrid />
         <HeroSection />
         <StartupRealitySection />
-        {/* <LogoCloudSection /> */}
         <FeaturesSection />
         <DemoSection />
-        {/* <TestimonialsSection /> */}
-        {/* <PricingSection /> */}
         <AboutGridSection />
         <PricingSection />
         <FaqSection />
         <CtaSection />
       </main>
-      {/* <Footer /> */}
     </div>
   )
 }
@@ -266,8 +188,7 @@ function HeroSection() {
   )
 }
 
-function FeatureVoteItem({ title, description, votes }) {
-  const [isHovered, setIsHovered] = useState(false)
+function FeatureVoteItem({ title, description, votes }: { title: string; description: string; votes: number }) {
   const [hasVoted, setHasVoted] = useState(false)
 
   const handleVote = () => {
@@ -279,8 +200,6 @@ function FeatureVoteItem({ title, description, votes }) {
   return (
     <motion.div
       className="flex items-center justify-between border-b border-gray-100 pb-4 last:border-b-0 last:pb-0 rounded-xl"
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
       whileHover={{ scale: 1.02 }}
       transition={{ type: "spring", stiffness: 400, damping: 17 }}
     >
@@ -303,7 +222,7 @@ function FeatureVoteItem({ title, description, votes }) {
             ${hasVoted ? 'text-white' : 'text-gray-500'}`}
         />
         <span className={`font-medium ${hasVoted ? 'text-white' : 'text-gray-600'}`}>
-          {votes}
+          {hasVoted ? votes + 1 : votes}
         </span>
       </button>
     </motion.div>
@@ -479,63 +398,6 @@ function DemoSection() {
   );
 }
 
-function TestimonialsSection() {
-  return (
-    <section className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-50/50 to-white"></div>
-      <div className="container px-4 mx-auto max-w-screen-xl relative">
-        <h2 className="text-center text-3xl md:text-4xl font-bold text-gray-900 mb-12">
-          Loved by product teams worldwide
-        </h2>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              quote: "Shipright has transformed how we prioritize our roadmap. It's like having a direct line to our users' needs.",
-              author: "Alex Chen",
-              role: "Product Lead at TechCorp"
-            },
-            {
-              quote: "The insights we've gained from customer voting have been invaluable. Our team is more aligned than ever.",
-              author: "Sarah Miller",
-              role: "CEO at StartupX"
-            },
-            {
-              quote: "Finally, a simple way to know exactly what to build next. Our product discussions are now data-driven.",
-              author: "Michael Johnson",
-              role: "CTO at InnovateCo"
-            }
-          ].map((testimonial, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-xl p-6 shadow-lg relative"
-            >
-              <div className="absolute top-0 left-0 transform -translate-y-4 -translate-x-4">
-                <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
-                  <Star className="h-4 w-4 text-gray-800" />
-                </div>
-              </div>
-              <div className="pt-4">
-                <p className="text-gray-800 text-lg mb-4">"{testimonial.quote}"</p>
-                <div className="flex items-center space-x-3">
-                  <div className="h-10 w-10 rounded-full bg-gray-200"></div>
-                  <div>
-                    <p className="font-semibold text-gray-900">{testimonial.author}</p>
-                    <p className="text-sm text-gray-600">{testimonial.role}</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function FaqSection() {
   const faqs = [
     {
@@ -633,7 +495,6 @@ function CtaSection() {
     </section>
   )
 }
-// Add this after FeaturesSection and before DemoSection
 
 function AboutGridSection() {
   return (
@@ -651,7 +512,7 @@ function AboutGridSection() {
               Collect user feedback
             </h3>
             <p className="text-white/60">
-              Use your Insighto's board to let users submit features they want.
+              Use your Shipright board to let users submit features they want.
             </p>
             <div className="mt-6 bg-white/90 rounded-xl p-6">
               <input

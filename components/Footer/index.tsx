@@ -1,7 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { ThumbsUp } from "lucide-react";
-import Image from "next/image";
+import Link from "next/link";
 
 const Footer = () => {
   return (
@@ -30,14 +29,14 @@ const Footer = () => {
             >
               <ul className="flex items-center gap-8">
                 <li>
-                  <a href="/privacy" className="hover:text-primary">
+                  <Link href="/privacy" className="hover:text-primary">
                     Privacy Policy
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/terms" className="hover:text-primary">
+                  <Link href="/terms" className="hover:text-primary">
                     Terms and condition
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </motion.div>

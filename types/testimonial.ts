@@ -2,7 +2,7 @@ export type Testimonial = {
   id: number;
   name: string;
   destination?: string;
-  image: any;
+  image: unknown;
   content: string;
   designation: string;
 };

@@ -34,6 +34,27 @@ Shipright helps product teams collect, prioritize, and track user feedback effic
 - Prisma
 - Mongodb
 
+## Getting Started
+
+```bash
+yarn install
+cp .example.env .env   # fill in the database URL and Clerk keys
+yarn prisma db push    # creates collections and indexes
+yarn dev
+```
+
+MongoDB must run as a replica set (Atlas does), because votes use transactions.
+
+## Checks
+
+```bash
+yarn lint
+yarn typecheck
+TEST_DATABASE_URL="mongodb://localhost:27017/shipright_test?directConnection=true" yarn test
+```
+
+Without `TEST_DATABASE_URL`, the server action tests are skipped.
+
 ## Schema Diagram
 
 ![Flow Diagram](flow-diagram.png)

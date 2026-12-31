@@ -9,11 +9,11 @@ module.exports = {
     // Or if using `src` directory:
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  darkMode: ["class", "class"],
+  darkMode: "class",
   theme: {
   	fontFamily: {
   		inter: [
-  			'Inter',
+  			'var(--font-inter)',
   			'sans-serif'
   		]
   	},

@@ -1,11 +1,14 @@
 import "./globals.css";
-import {
-    ClerkProvider,
-} from '@clerk/nextjs'
+import type { Metadata, Viewport } from 'next'
+import { Inter } from 'next/font/google'
+import { ClerkProvider } from '@clerk/nextjs'
 import { Toaster } from "@/components/ui/toaster"
-import { CheckCheck } from 'lucide-react'
 
-export const metadata = {
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+
+export const viewport: Viewport = { themeColor: '#7480ff' }
+
+export const metadata: Metadata = {
     title: 'Shipright - User Feedback & Feature Voting Platform',
     description: 'Collect feedback, prioritize features, and make data-driven product decisions. Transform user insights into impactful product improvements.',
     keywords: 'user feedback, feature voting, product management, customer feedback',
@@ -21,6 +24,12 @@ export const metadata = {
         type: 'image/svg+xml',
       },
     },
+    openGraph: {
+      type: 'website',
+      title: 'Shipright - User Feedback & Feature Voting Platform',
+      description: 'Collect feedback, prioritize features, and make data-driven product decisions.',
+    },
+    twitter: { card: 'summary' },
   }
 
 export default function RootLayout({
@@ -29,7 +38,7 @@ export default function RootLayout({
     children: React.ReactNode
 }) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className={inter.variable}>
             <body className="bg-gray-100">
                 <ClerkProvider>
                     <Toaster/>

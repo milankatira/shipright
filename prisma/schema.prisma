@@ -28,13 +28,16 @@ model Post {
   url                      String    @unique
   published                Boolean   @default(false)
   theme                    Theme     @default(LIGHT)
-  author                   User?     @relation(fields: [authorId], references: [id])
+  // authorId and Vote.userId hold the Clerk user id (User.externalId).
+  author                   User?     @relation(fields: [authorId], references: [externalId])
   authorId                 String?
   createdAt                DateTime  @default(now())
   updatedAt                DateTime  @updatedAt
   title                    String    @default("Untitled")
   features                 Feature[]
   allowUserToCreateFeature Boolean   @default(false)
+
+  @@index([authorId, createdAt])
 }
 
 model User {
@@ -56,15 +59,18 @@ model Feature {
   postId      String
   tag         FeatureTag @default(NEW)
   votes       Vote[]
+
+  @@index([postId, voteCount])
 }
 
 model Vote {
   id        String   @id @default(cuid()) @map("_id")
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [externalId], onDelete: Cascade)
   userId    String
   feature   Feature  @relation(fields: [featureId], references: [id], onDelete: Cascade)
   featureId String
   createdAt DateTime @default(now())
 
   @@unique([userId, featureId])
+  @@index([featureId])
 }
