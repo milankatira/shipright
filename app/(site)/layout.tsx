@@ -1,12 +1,12 @@
-import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      {children}
-      <Footer />
-      <ScrollToTop />
-    </>
+    <div className="flex min-h-svh flex-col">
+      <SiteHeader />
+      <main className="flex-1">{children}</main>
+      <SiteFooter />
+    </div>
   );
 }

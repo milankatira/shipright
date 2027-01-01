@@ -1,11 +1,16 @@
-import Link from 'next/link'
+import Link from "next/link";
+import { MessagePage } from "@/components/message-page";
+import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
-    return (
-        <div>
-            <h2>Not Found</h2>
-            <p>Could not find requested resource</p>
-            <Link href="/">Return Home</Link>
-        </div>
-    )
+  return (
+    <MessagePage
+      title="Page not found"
+      description="The link may be wrong, or the board may have been deleted."
+    >
+      <Button asChild>
+        <Link href="/">Go to homepage</Link>
+      </Button>
+    </MessagePage>
+  );
 }

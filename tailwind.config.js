@@ -3,11 +3,9 @@
 module.exports = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
-
-    // Or if using `src` directory:
-    "./src/**/*.{js,ts,jsx,tsx,mdx}",
+    // Board themes and status colors are class names in lib.
+    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   darkMode: "class",
   theme: {
@@ -36,6 +34,7 @@ module.exports = {
   				DEFAULT: 'hsl(var(--primary))',
   				foreground: 'hsl(var(--primary-foreground))'
   			},
+  			brand: 'hsl(var(--brand))',
   			primaryho: '#0063EC',
   			meta: '#20C5A8',
   			waterloo: '#757693',
@@ -226,13 +225,13 @@ module.exports = {
   				'30%, 60%': {
   					'background-position': 'calc(100% + var(--shiny-width)) 0'
   				}
-  			}
+  			},
   		},
   		animation: {
   			line1: 'line 3s linear infinite',
   			line2: 'line 6s linear infinite',
   			line3: 'line 9s linear infinite',
-  			'shiny-text': 'shiny-text 8s infinite'
+  			'shiny-text': 'shiny-text 8s infinite',
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

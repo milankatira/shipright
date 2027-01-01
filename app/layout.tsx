@@ -1,10 +1,14 @@
 import "./globals.css";
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import { ClerkProvider } from '@clerk/nextjs'
 import { Toaster } from "@/components/ui/toaster"
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const inter = localFont({
+    src: '../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+    variable: '--font-inter',
+    weight: '100 900',
+})
 
 export const viewport: Viewport = { themeColor: '#7480ff' }
 
@@ -39,8 +43,20 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en" className={inter.variable}>
-            <body className="bg-gray-100">
-                <ClerkProvider>
+            <body>
+                <ClerkProvider
+                    signInUrl="/sign-in"
+                    signUpUrl="/sign-up"
+                    afterSignOutUrl="/"
+                    appearance={{
+                        variables: {
+                            colorPrimary: '#181C31',
+                            colorText: '#181C31',
+                            borderRadius: '0.625rem',
+                            fontFamily: 'var(--font-inter), sans-serif',
+                        },
+                    }}
+                >
                     <Toaster/>
                     {children}
                 </ClerkProvider>
