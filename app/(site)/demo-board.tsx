@@ -8,7 +8,6 @@ import { ThemePicker } from "@/components/theme-picker";
 import { Card } from "@/components/ui/card";
 import { themeStyles } from "@/lib/board-themes";
 import type { VotableFeature } from "@/lib/queries";
-import { cn } from "@/lib/utils";
 import type { Theme } from "@/lib/validation";
 
 // The first two are tied, so a single vote visibly changes the order.
@@ -43,7 +42,6 @@ const sampleFeatures: VotableFeature[] = [
 export function DemoBoard() {
   const [theme, setTheme] = useState<Theme>("LIGHT");
   const [features, setFeatures] = useState(sampleFeatures);
-  const styles = themeStyles[theme];
 
   const toggleVote = (id: string) => {
     setFeatures((prev) =>
@@ -64,14 +62,11 @@ export function DemoBoard() {
   return (
     <div>
       <Card
-        className={cn(
-          "border p-4 shadow-xl shadow-primary/10 transition-colors duration-300 sm:p-6",
-          styles.page,
-          styles.text,
-        )}
+        style={themeStyles[theme]}
+        className="border bg-background p-4 shadow-xl transition-colors duration-300 sm:p-6"
       >
         <h3 className="text-lg font-bold tracking-tight">Acme Planner</h3>
-        <p className={cn("text-sm", styles.muted)}>
+        <p className="text-sm text-muted-foreground">
           Vote for what we should build next.
         </p>
         <LazyMotion features={domMax} strict>
@@ -85,7 +80,6 @@ export function DemoBoard() {
                 >
                   <FeatureCard
                     feature={feature}
-                    styles={styles}
                     onVote={() => toggleVote(feature.id)}
                   />
                 </m.li>
@@ -94,7 +88,7 @@ export function DemoBoard() {
           </MotionConfig>
         </LazyMotion>
       </Card>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-5 space-y-2">
         <p className="text-sm text-muted-foreground">
           Try it: vote, or switch the theme.
         </p>

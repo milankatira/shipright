@@ -187,7 +187,7 @@ export function BoardSettings({ initialBoard, initialFeatures }: BoardSettingsPr
             </Card>
           ) : (
             <>
-              <FeatureTabs features={features} value={filter} onChange={setFilter} className="bg-accent" />
+              <FeatureTabs features={features} value={filter} onChange={setFilter} />
               {visible.length === 0 && (
                 <p className="mt-4 rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
                   No requests with this status.

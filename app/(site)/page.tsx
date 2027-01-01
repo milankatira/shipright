@@ -172,7 +172,7 @@ const benefits = [
   "Collect and organize feedback in one place",
   "Prioritize features based on user votes",
   "Track every request and its status",
-  "Match your brand with six themes",
+  "Match your brand with 12 themes",
 ];
 
 function DemoSection() {
@@ -267,7 +267,7 @@ const included = [
       "Unlimited boards",
       "Unlimited feature requests",
       "One vote per person",
-      "Six board themes",
+      "12 board themes",
     ],
   },
   {

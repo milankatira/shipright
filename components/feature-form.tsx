@@ -15,7 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
+import { session } from "@/lib/session";
 import { featureFormSchema, type FeatureFormData } from "@/lib/validation";
 
 interface FeatureFormProps {
@@ -24,17 +24,12 @@ interface FeatureFormProps {
   onSubmit: (data: FeatureFormData) => Promise<boolean>;
   /** Session storage key of a draft saved before the visitor signed in. */
   draftKey?: string;
-  inputClassName?: string;
-  errorClassName?: string;
-  buttonClassName?: string;
 }
 
 function takeDraft(key: string): FeatureFormData | null {
+  const saved = session.take(key);
   try {
-    const saved = sessionStorage.getItem(key);
-    if (!saved) return null;
-    sessionStorage.removeItem(key);
-    return featureFormSchema.parse(JSON.parse(saved));
+    return saved ? featureFormSchema.parse(JSON.parse(saved)) : null;
   } catch {
     return null;
   }
@@ -44,9 +39,6 @@ export function FeatureForm({
   submitLabel,
   onSubmit,
   draftKey,
-  inputClassName,
-  errorClassName,
-  buttonClassName,
 }: FeatureFormProps) {
   const form = useForm<FeatureFormData>({
     resolver: zodResolver(featureFormSchema),
@@ -76,11 +68,11 @@ export function FeatureForm({
               <FormControl>
                 <Input
                   placeholder="Dark mode"
-                  className={cn("shadow-none", inputClassName)}
+                  className="shadow-none"
                   {...field}
                 />
               </FormControl>
-              <FormMessage className={errorClassName} />
+              <FormMessage />
             </FormItem>
           )}
         />
@@ -93,18 +85,18 @@ export function FeatureForm({
               <FormControl>
                 <Textarea
                   placeholder="What would it help you do?"
-                  className={cn("min-h-24 shadow-none", inputClassName)}
+                  className="min-h-24 shadow-none"
                   {...field}
                 />
               </FormControl>
-              <FormMessage className={errorClassName} />
+              <FormMessage />
             </FormItem>
           )}
         />
         <Button
           type="submit"
           disabled={isSubmitting}
-          className={cn("w-full", buttonClassName)}
+          className="w-full"
         >
           {isSubmitting && <LoadingSpinner size="sm" />}
           {submitLabel}

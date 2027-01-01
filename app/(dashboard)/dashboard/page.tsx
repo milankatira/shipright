@@ -3,7 +3,7 @@ import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 import { ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { themeStyles } from "@/lib/board-themes";
+import { palettes } from "@/lib/board-themes";
 import { getOwnedBoards } from "@/lib/queries";
 import { CreateBoardForm } from "./create-board-form";
 
@@ -32,7 +32,7 @@ export default async function DashboardPage() {
       ) : (
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {boards.map(({ id, title, url, theme, _count }) => {
-            const { page, accent } = themeStyles[theme].preview;
+            const { page, accent } = palettes[theme];
             return (
               <li key={id} className="min-w-0">
                 <Link

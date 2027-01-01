@@ -49,6 +49,7 @@ export default function RootLayout({
                     signUpUrl="/sign-up"
                     afterSignOutUrl="/"
                     appearance={{
+                        layout: { unsafe_disableDevelopmentModeWarnings: true },
                         variables: {
                             colorPrimary: '#181C31',
                             colorText: '#181C31',

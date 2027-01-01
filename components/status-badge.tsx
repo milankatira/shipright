@@ -15,7 +15,7 @@ export function StatusBadge({
     <Badge
       variant="outline"
       className={cn(
-        "gap-1.5 whitespace-nowrap rounded-full border-[color-mix(in_srgb,currentColor_25%,transparent)] font-medium text-inherit",
+        "gap-1.5 whitespace-nowrap rounded-full font-medium text-inherit",
         className,
       )}
     >

@@ -11,9 +11,15 @@ enum Theme {
   LIGHT
   DARK
   CUPCAKE
+  VALENTINE
   RETRO
-  AQUA
+  NORD
   CYBERPUNK
+  AQUA
+  DRACULA
+  SYNTHWAVE
+  FOREST
+  COFFEE
 }
 
 enum FeatureTag {
