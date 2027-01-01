@@ -1,572 +1,399 @@
-'use client'
-
-import { useState } from 'react'
-import Link from 'next/link'
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Zap, Users, TrendingUp, BarChart, Check, Menu, X, ArrowRightIcon, ChevronUp, CheckCheck } from 'lucide-react'
-import { motion } from 'framer-motion'
-import { cn } from '@/lib/utils'
-import AnimatedShinyText from '@/components/ui/animated-shiny-text'
-import { SignedIn, SignedOut, SignInButton } from '@clerk/nextjs'
-import { StartupRealitySection } from '@/components/startup-reality-section'
-import PricingSection from '@/components/pricing-section'
-
-const BackgroundGrid = () => {
-  return (
-    <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#8882_1px,transparent_1px),linear-gradient(to_bottom,#8882_1px,transparent_1px)] bg-[size:14px_24px]">
-      <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-full bg-gradient-to-r from-transparent via-gray-100 to-transparent"></div>
-    </div>
-  )
-}
+import { Fragment } from "react";
+import {
+  BarChart,
+  Check,
+  Frown,
+  Laugh,
+  Meh,
+  Star,
+  TrendingUp,
+  Users,
+  Zap,
+} from "lucide-react";
+import { CreateBoardButton } from "@/components/auth-buttons";
+import AnimatedShinyText from "@/components/ui/animated-shiny-text";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Arrow } from "./arrow";
+import { DemoBoard } from "./demo-board";
+import { HeroVotes } from "./hero-votes";
+import { Reveal } from "./reveal";
 
 export default function LandingPage() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-
   return (
-    <div className="flex min-h-screen flex-col bg-white">
-      <header className="sticky w-screen top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 mx-auto flex justify-center px-4 md:px-8 2xl:px-0">
-        <div className="container flex h-16 max-w-screen-xl items-center justify-between px-4">
-          <Link className="flex items-center space-x-2" href="/">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            >
-              <CheckCheck className="h-8 w-8 text-gray-900" />
-            </motion.div>
-            <span className="font-bold text-xl text-gray-900">shipright</span>
-          </Link>
-          <nav className={`${isMenuOpen ? 'flex' : 'hidden'} md:flex absolute md:relative top-16 md:top-0 left-0 right-0 bg-white md:bg-transparent flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-8 p-4 md:p-0 border-b md:border-0`}>
-            <Link href="#features" className="text-gray-600 hover:text-gray-900">Features</Link>
-            <Link href="#pricing" className="text-gray-600 hover:text-gray-900">Pricing</Link>
-            <Link href="#" className="text-gray-600 hover:text-gray-900">Blog</Link>
-          </nav>
-          <div className="flex items-center space-x-4">
-            <SignedOut>
-              <SignInButton forceRedirectUrl={typeof window !== "undefined" ? window.location.pathname : "/"} >
-                <Button variant="outline">Sign In</Button>
-              </SignInButton>
-            </SignedOut>
-            <SignedIn>
-              <Link href={'/dashboard'}>
+    <>
+      <HeroSection />
+      <RealitySection />
+      <FeaturesSection />
+      <DemoSection />
+      <PanelsSection />
+      <PricingSection />
+      <QuestionsSection />
+      <CtaSection />
+    </>
+  );
+}
 
-                <Button className="bg-gray-900 text-white hover:bg-gray-800">
-                  Dashboard
-                </Button>
-              </Link>
-            </SignedIn>
-            <Button variant="ghost" className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
-          </div>
-        </div>
-      </header>
-      <main className="flex-1">
-        <BackgroundGrid />
-        <HeroSection />
-        <StartupRealitySection />
-        <FeaturesSection />
-        <DemoSection />
-        <AboutGridSection />
-        <PricingSection />
-        <FaqSection />
-        <CtaSection />
-      </main>
+/** Two soft tilted sheets behind a card. */
+function TiltedSheets() {
+  return (
+    <div aria-hidden>
+      <div className="absolute inset-0 rotate-2 rounded-2xl bg-gradient-to-r from-gray-500/10 to-gray-600/10" />
+      <div className="absolute inset-0 -rotate-1 rounded-2xl bg-gradient-to-r from-gray-500/10 to-gray-600/10" />
     </div>
-  )
+  );
 }
 
 function HeroSection() {
   return (
-    <section className="relative py-20 md:py-32 overflow-hidden">
-      <div className="container px-4 mx-auto max-w-screen-xl">
-        <div className="text-center mb-16 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className=" text-gray-800 mb-8"
-          >
-
-            <div className="z-10 flex min-h-64 items-center justify-center">
-              <div
-                className={cn(
-                  "group rounded-full border border-black/5 bg-neutral-100 text-base text-white transition-all ease-in hover:cursor-pointer hover:bg-neutral-200 dark:border-white/5 dark:bg-neutral-900 dark:hover:bg-neutral-800",
-                )}
-              >
-                <AnimatedShinyText className="inline-flex items-center justify-center px-4 py-1 transition ease-out hover:text-neutral-600 hover:duration-300 hover:dark:text-neutral-400">
-                  <span>✨ Transform Insights into Impact.</span>
-                  <ArrowRightIcon className="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
-                </AnimatedShinyText>
-              </div>
-            </div>
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 tracking-tight"
-          >
-            Ship features your users{" "}
-            <span className="relative">
-              <span className="bg-gray-800 text-white px-2 rounded">
-                actually want
-              </span>
-
-            </span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto"
-          >
-            Collect feedback, prioritize features, and make data-driven product decisions. All in one place.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row justify-center gap-4"
-          >
-            <SignedOut>
-              <SignInButton forceRedirectUrl={typeof window !== "undefined" ? window.location.pathname : "/"} >
-                <Button
-                  size="lg"
-                  className="bg-gradient-to-r from-gray-800 to-gray-900 text-white hover:opacity-90"
-                >
-                  Collect Feedback For Free
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </SignInButton>
-            </SignedOut>
-
-
-            <SignedIn>
-              <Link href={'/dashboard'}>
-                <Button
-                  size="lg"
-                  className="bg-gradient-to-r from-gray-800 to-gray-900 text-white hover:opacity-90"
-                >
-                  Collect Feedback For Free
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-            </SignedIn>
-          </motion.div>
-        </div>
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="relative py-10"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-gray-500/10 to-gray-600/10 rounded-2xl transform rotate-1"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-gray-500/10 to-gray-600/10 rounded-2xl transform -rotate-1"></div>
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-3xl mx-auto relative">
-            <div className="space-y-6">
-              <FeatureVoteItem
-                title="Dark mode support"
-                description="My eyes hurt at night! Please add this."
-                votes={48}
-              />
-              <FeatureVoteItem
-                title="Mobile app"
-                description="Would love to use this on the go!"
-                votes={36}
-              />
-              <FeatureVoteItem
-                title="API access"
-                description="Need to integrate with our system"
-                votes={29}
-              />
-            </div>
+    <section className="overflow-hidden">
+      <div className="mx-auto max-w-6xl px-4 pb-24 pt-16 text-center sm:px-6 md:pb-32 md:pt-24">
+        <div className="duration-700 animate-in fade-in slide-in-from-bottom-4">
+          <div className="inline-flex rounded-full border bg-secondary">
+            <AnimatedShinyText className="px-4 py-1.5 text-sm">
+              ✨ Transform insights into impact
+            </AnimatedShinyText>
           </div>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-function FeatureVoteItem({ title, description, votes }: { title: string; description: string; votes: number }) {
-  const [hasVoted, setHasVoted] = useState(false)
-
-  const handleVote = () => {
-    if (!hasVoted) {
-      setHasVoted(true)
-    }
-  }
-
-  return (
-    <motion.div
-      className="flex items-center justify-between border-b border-gray-100 pb-4 last:border-b-0 last:pb-0 rounded-xl"
-      whileHover={{ scale: 1.02 }}
-      transition={{ type: "spring", stiffness: 400, damping: 17 }}
-    >
-      <div>
-        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
-        <p className="mt-2 text-sm text-gray-500">{description}</p>
-      </div>
-      <button
-        onClick={handleVote}
-        disabled={hasVoted}
-        className={`flex items-center flex-col gap-2 px-3 py-2 rounded-lg text-sm bg-indigo-500
-          ${hasVoted
-            ? 'bg-gray-100 text-white'
-            : 'bg-transparent hover:bg-gray-50'}
-          ${hasVoted ? 'cursor-not-allowed' : 'hover:scale-105'}
-          transition-all duration-200 ease-in-out`}
-      >
-        <ChevronUp
-          className={`h-4 w-4 transition-transform duration-200 ease-in-out
-            ${hasVoted ? 'text-white' : 'text-gray-500'}`}
-        />
-        <span className={`font-medium ${hasVoted ? 'text-white' : 'text-gray-600'}`}>
-          {hasVoted ? votes + 1 : votes}
-        </span>
-      </button>
-    </motion.div>
-  )
-}
-
-
-function FeaturesSection() {
-  const features = [
-    {
-      icon: Zap,
-      title: "Instant Feedback",
-      description: "Get real-time insights on what your users want most."
-    },
-    {
-      icon: Users,
-      title: "User Engagement",
-      description: "Keep your community involved in your product's evolution."
-    },
-    {
-      icon: TrendingUp,
-      title: "Data-Driven Decisions",
-      description: "Prioritize features based on actual user demand."
-    },
-    {
-      icon: BarChart,
-      title: "Clear Roadmap",
-      description: "Visualize your product's future with user-voted priorities."
-    }
-  ]
-
-  return (
-    <section id="features" className="py-20 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-50/50 to-white"></div>
-      <div className="container px-4 mx-auto max-w-screen-xl relative">
-        <h2 className="text-center text-3xl md:text-4xl font-bold text-gray-900 mb-12">
-          Empower Your Product Decisions
-        </h2>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow"
-            >
-              <div className="rounded-lg bg-gray-50 w-12 h-12 flex items-center justify-center mb-4">
-                <feature.icon className="h-6 w-6 text-gray-900" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2 text-gray-900">{feature.title}</h3>
-              <p className="text-gray-600">{feature.description}</p>
-            </motion.div>
-          ))}
+          <h1 className="mx-auto mt-8 max-w-4xl text-4xl font-bold leading-[1.2] tracking-tight sm:text-5xl md:text-6xl md:leading-[1.2]">
+            Ship features your users{" "}
+            <span className="box-decoration-clone rounded-lg bg-primary px-3 text-primary-foreground">
+              actually want
+            </span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
+            Collect feedback, prioritize features, and make data-driven product
+            decisions. All in one place.
+          </p>
+          <CreateBoardButton className="mt-8 h-12 px-7 text-base shadow-lg" />
         </div>
-      </div>
-    </section>
-  )
-}
-
-function DemoSection() {
-  const demoFeatures = [
-    {
-      id: 1,
-      title: "Dark mode support",
-      description: "My eyes hurt at night! Please add this.",
-      votes: 48,
-      tag: "IN_PROGRESS"
-    },
-    {
-      id: 2,
-      title: "Mobile app",
-      description: "Would love to use this on the go!",
-      votes: 36,
-      tag: "NEW"
-    },
-    {
-      id: 3,
-      title: "API access",
-      description: "Need to integrate with our system",
-      votes: 29,
-      tag: "PLANNED"
-    }
-  ];
-
-  return (
-    <section className="py-20 relative overflow-hidden">
-      <div className="container px-4 mx-auto max-w-screen-xl">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Left side content remains unchanged */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Make data-driven product decisions
-            </h2>
-            <p className="text-xl text-gray-600 mb-8">
-              Stop guessing what your users want. Get clear insights and prioritize your roadmap based on actual user feedback.
-            </p>
-            <ul className="space-y-4">
-              {[
-                "Collect and organize feedback automatically",
-                "Prioritize features based on user votes",
-                "Track feature requests and their status",
-                "Share your roadmap with stakeholders"
-              ].map((item, index) => (
-                <motion.li
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="flex items-center space-x-3"
-                >
-                  <Check className="h-5 w-5 text-gray-500" />
-                  <span className="text-gray-600">{item}</span>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Updated right side with feature board demo */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-gray-500/10 to-gray-600/10 rounded-2xl transform rotate-3"></div>
-            <div className="absolute inset-0 bg-gradient-to-r from-gray-500/10 to-gray-600/10 rounded-2xl transform -rotate-1"></div>
-            <div className="relative bg-white rounded-2xl shadow-2xl p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">Feature Requests</h3>
-                <span className="text-sm text-gray-500">{demoFeatures.length} items</span>
-              </div>
-              <div className="space-y-4">
-                {demoFeatures.map((feature) => (
-                  <div
-                    key={feature.id}
-                    className="flex items-center justify-between p-4 rounded-lg border border-gray-100 hover:border-gray-200 transition-all duration-200"
-                  >
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-medium text-gray-900">{feature.title}</h4>
-                        <span className={`px-2 py-1 rounded-full text-xs font-medium
-                          ${feature.tag === 'NEW' ? 'bg-blue-50 text-blue-600' :
-                            feature.tag === 'IN_PROGRESS' ? 'bg-yellow-50 text-yellow-600' :
-                              'bg-green-50 text-green-600'}`}>
-                          {feature.tag.replace('_', ' ')}
-                        </span>
-                      </div>
-                      <p className="text-sm text-gray-500">{feature.description}</p>
-                    </div>
-                    <div className="flex items-center gap-2 ml-4">
-                      <button className="flex flex-col items-center p-2 rounded-lg hover:bg-gray-50">
-                        <ChevronUp className="h-4 w-4 text-gray-400" />
-                        <span className="text-sm font-medium text-gray-600">{feature.votes}</span>
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+        <div className="relative mx-auto mt-16 max-w-3xl text-left duration-1000 animate-in fade-in slide-in-from-bottom-8">
+          <TiltedSheets />
+          <HeroVotes />
         </div>
       </div>
     </section>
   );
 }
 
-function FaqSection() {
-  const faqs = [
-    {
-      question: "How does the voting system work?",
-      answer: "Users can upvote features they want to see implemented. The more votes a feature gets, the higher it ranks on the board, helping you prioritize what to build next."
-    },
-    {
-      question: "Can I integrate Shipright with other tools?",
-      answer: "Yes, Shipright offers API access on our Pro and Enterprise plans, allowing you to integrate with your existing workflow tools."
-    },
-    {
-      question: "Is there a limit to how many feature requests I can have?",
-      answer: "No, all plans come with unlimited feature requests. The main difference between plans is the number of projects and monthly active users."
-    },
-    {
-      question: "How do you handle user data and privacy?",
-      answer: "We take data privacy seriously. All data is encrypted in transit and at rest. We comply with GDPR and offer additional security features like SSO for Enterprise customers."
-    }
-  ]
+const reality = [
+  { icon: Laugh, text: "Launch new feature" },
+  { icon: Meh, text: "But nothing happens" },
+  { icon: Frown, text: "Lose motivation and quit" },
+];
 
+function RealitySection() {
   return (
-    <section className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-50/50 to-white"></div>
-      <div className="container px-4 mx-auto max-w-screen-xl relative">
-        <h2 className="text-center text-3xl md:text-4xl font-bold text-gray-900 mb-12">
-          Frequently Asked Questions
+    <section className="bg-primary text-primary-foreground">
+      <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 md:py-28">
+        <Reveal>
+          <h2 className="text-4xl font-light leading-tight tracking-tight md:text-6xl md:leading-tight">
+            Startups fail when
+            <br />
+            founders build{" "}
+            <span className="font-bold underline decoration-brand decoration-[6px] underline-offset-8">
+              useless products
+            </span>
+          </h2>
+        </Reveal>
+        <ol className="mt-16 flex flex-col items-center justify-center gap-6 md:flex-row md:gap-10">
+          {reality.map(({ icon: Icon, text }, index) => (
+            <Fragment key={text}>
+              {index > 0 && (
+                <li aria-hidden>
+                  <Arrow />
+                </li>
+              )}
+              <li>
+                <Reveal delay={index * 0.15} className="flex flex-col items-center">
+                  <span className="flex size-16 items-center justify-center rounded-full bg-white/10">
+                    <Icon aria-hidden className="size-8" />
+                  </span>
+                  <span className="mt-4 text-lg font-medium">{text}</span>
+                </Reveal>
+              </li>
+            </Fragment>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+const features = [
+  {
+    icon: Zap,
+    title: "Instant feedback",
+    text: "Share one link and see what your users want most.",
+  },
+  {
+    icon: Users,
+    title: "User engagement",
+    text: "Keep your community involved in where your product goes.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Data-driven decisions",
+    text: "Prioritize features based on actual user demand.",
+  },
+  {
+    icon: BarChart,
+    title: "Clear roadmap",
+    text: "Show what's new, in progress and already shipped.",
+  },
+];
+
+function FeaturesSection() {
+  return (
+    <section id="features" className="scroll-mt-16 bg-gradient-to-b from-secondary/70 to-background">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+        <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
+          Empower your product decisions
         </h2>
-        <div className="grid gap-8 md:grid-cols-2">
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-xl p-6 shadow-lg"
-            >
-              <h3 className="text-xl font-semibold mb-2 text-gray-900">
-                {faq.question}
-              </h3>
-              <p className="text-gray-600">{faq.answer}</p>
-            </motion.div>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map(({ icon: Icon, title, text }, index) => (
+            <Reveal key={title} delay={index * 0.08} className="h-full">
+              <Card className="h-full border p-6 shadow-lg shadow-primary/5 transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/10">
+                <span className="flex size-12 items-center justify-center rounded-lg bg-secondary">
+                  <Icon aria-hidden className="size-6" />
+                </span>
+                <h3 className="mt-4 text-xl font-semibold">{title}</h3>
+                <p className="mt-2 leading-7 text-muted-foreground">{text}</p>
+              </Card>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
+}
+
+const benefits = [
+  "Collect and organize feedback in one place",
+  "Prioritize features based on user votes",
+  "Track every request and its status",
+  "Match your brand with six themes",
+];
+
+function DemoSection() {
+  return (
+    <section className="overflow-hidden">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-2">
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Make data-driven product decisions
+          </h2>
+          <p className="mt-6 text-lg leading-8 text-muted-foreground md:text-xl">
+            Stop guessing what your users want. Prioritize your roadmap based on
+            actual user feedback.
+          </p>
+          <ul className="mt-8 space-y-4">
+            {benefits.map((benefit) => (
+              <li key={benefit} className="flex items-center gap-3">
+                <Check aria-hidden className="size-5 shrink-0 text-brand" />
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <DemoBoard />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const verdicts = [
+  {
+    title: "Add a calendar view",
+    verdict: "Yes, ship this! ✓",
+    color: "bg-emerald-500/20 text-emerald-300",
+    votes: 48,
+  },
+  {
+    title: "A new pricing table",
+    verdict: "Maybe ship this 🤔",
+    color: "bg-sky-500/20 text-sky-300",
+    votes: 12,
+  },
+];
+
+function PanelsSection() {
+  return (
+    <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:px-6 lg:grid-cols-3">
+      <Reveal className="h-full">
+        <Card className="h-full rounded-3xl bg-brand p-8 text-primary">
+          <h2 className="text-2xl font-bold">Collect user feedback</h2>
+          <p className="mt-3 leading-7">
+            Use your Shipright board to let users submit features they want.
+          </p>
+          <div aria-hidden className="mt-8 rounded-xl bg-white/90 p-5">
+            <Input disabled placeholder="Suggest a feature" className="h-11 bg-white disabled:opacity-100" />
+          </div>
+        </Card>
+      </Reveal>
+      <Reveal delay={0.1} className="h-full lg:col-span-2">
+        <Card className="h-full rounded-3xl bg-primary p-8 text-primary-foreground">
+          <h2 className="text-2xl font-bold">Prioritize features</h2>
+          <p className="mt-3 leading-7 text-white/70">
+            Users upvote features they want. You know what to ship next.
+          </p>
+          <ul className="mt-8 space-y-4">
+            {verdicts.map(({ title, verdict, color, votes }) => (
+              <li key={title} className="flex items-center justify-between gap-4 rounded-xl bg-white/5 p-4">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span>{title}</span>
+                  <Badge className={`rounded-full border-0 text-sm font-medium shadow-none hover:bg-inherit ${color}`}>
+                    {verdict}
+                  </Badge>
+                </div>
+                <span className="rounded-lg bg-brand px-3 py-1 font-semibold tabular-nums text-primary">
+                  {votes}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </Reveal>
+    </section>
+  );
+}
+
+const included = [
+  {
+    title: "Everything included",
+    items: [
+      "Unlimited boards",
+      "Unlimited feature requests",
+      "One vote per person",
+      "Six board themes",
+    ],
+  },
+  {
+    title: "No catches",
+    items: [
+      "No credit card required",
+      "No hidden fees",
+      "No locked features",
+      "No paid plan to upgrade to",
+    ],
+  },
+];
+
+function PricingSection() {
+  return (
+    <section id="pricing" className="scroll-mt-16">
+      <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 md:py-28">
+        <Reveal>
+          <Badge variant="secondary" className="gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium">
+            <Star aria-hidden className="size-4" />
+            Breaking news
+          </Badge>
+          <h2 className="mt-8 text-4xl font-light tracking-tight md:text-6xl">
+            Yes, it&apos;s{" "}
+            <span className="relative inline-block font-bold">
+              100% free
+              <svg
+                aria-hidden
+                viewBox="0 0 100 20"
+                preserveAspectRatio="none"
+                className="absolute -bottom-4 left-0 h-4 w-full fill-none stroke-brand"
+              >
+                <path d="M2 12 Q50 2 98 12" strokeWidth="4" strokeLinecap="round" />
+              </svg>
+            </span>
+          </h2>
+          <p className="mx-auto mt-10 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
+            We believe in giving back to the community. That&apos;s why the
+            entire platform is free for everyone.
+          </p>
+        </Reveal>
+        <Reveal className="mx-auto mt-14 max-w-3xl">
+          <Card className="rounded-2xl border p-8 shadow-2xl md:p-12">
+            <div className="grid gap-10 text-left sm:grid-cols-2">
+              {included.map(({ title, items }) => (
+                <div key={title}>
+                  <h3 className="text-xl font-semibold">{title}</h3>
+                  <ul className="mt-5 space-y-3">
+                    {items.map((item) => (
+                      <li key={item} className="flex items-center gap-3 text-muted-foreground">
+                        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary">
+                          <Check aria-hidden className="size-3 text-foreground" />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <CreateBoardButton className="mt-10 h-12 px-7 text-base shadow-lg" />
+          </Card>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const questions = [
+  {
+    question: "How does the voting system work?",
+    answer:
+      "Users upvote the features they want. The more votes a feature gets, the higher it ranks on the board. Each person can vote once per feature and can take the vote back.",
+  },
+  {
+    question: "Do my users need an account?",
+    answer:
+      "Anyone with the link can read a board. Voting and suggesting need a free account, which keeps it to one vote per person.",
+  },
+  {
+    question: "Is there a limit to how many feature requests I can have?",
+    answer: "No. Boards and feature requests are unlimited, and free.",
+  },
+  {
+    question: "Can I stop people from adding requests?",
+    answer:
+      "Yes. Every board has a switch for it. When it's off, only you can add requests and everyone else can still vote.",
+  },
+];
+
+function QuestionsSection() {
+  return (
+    <section id="questions" className="scroll-mt-16 bg-gradient-to-b from-secondary/70 to-background">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+        <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
+          Frequently asked questions
+        </h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {questions.map(({ question, answer }) => (
+            <Reveal key={question} className="h-full">
+              <Card className="h-full border p-6 shadow-lg shadow-primary/5">
+                <h3 className="text-lg font-semibold">{question}</h3>
+                <p className="mt-2 leading-7 text-muted-foreground">{answer}</p>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function CtaSection() {
   return (
-    <section className="py-20">
-      <div className="container px-4 mx-auto max-w-screen-xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative rounded-2xl overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-gray-800 to-gray-900"></div>
-          <div className="relative px-6 py-12 md:py-20 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Ready to build what your users really want?
-            </h2>
-            <p className="text-xl text-gray-100 mb-8">
-              Start collecting votes and shape your product roadmap today.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-
-
-              <SignedOut>
-                <SignInButton forceRedirectUrl={typeof window !== "undefined" ? window.location.pathname : "/"}>
-                  <Button size="lg" className="bg-white text-gray-800 hover:bg-gray-50"
-                  >
-                    Collect Feedback For Free
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </SignInButton>
-              </SignedOut>
-
-
-              <SignedIn>
-                <Link href={'/dashboard'}>
-                  <Button size="lg" className="bg-white text-gray-800 hover:bg-gray-50">
-                    Collect Feedback For Free
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
-              </SignedIn>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-function AboutGridSection() {
-  return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="container px-4 mx-auto max-w-screen-xl">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Yellow Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-[#7480ff] rounded-3xl p-8"
-          >
-            <h3 className="text-2xl font-bold text-white mb-4">
-              Collect user feedback
-            </h3>
-            <p className="text-white/60">
-              Use your Shipright board to let users submit features they want.
-            </p>
-            <div className="mt-6 bg-white/90 rounded-xl p-6">
-              <input
-                type="text"
-                disabled
-                placeholder="Suggest a feature"
-                className="w-full px-4 py-2 rounded-lg bg-white border border-gray-200"
-              />
-            </div>
-          </motion.div>
-
-          {/* Dark Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="bg-gray-900 rounded-3xl p-8 lg:col-span-2"
-          >
-            <h3 className="text-2xl font-bold text-white mb-4">
-              Prioritize features
-            </h3>
-            <p className="text-gray-400">
-              Users upvote features they want. You know what to ship next.
-            </p>
-            <div className="mt-6 space-y-4">
-              <div className="bg-gray-800/50 rounded-xl p-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="text-white">Add LemonSqueezy integration</span>
-                  <span className="px-2 py-1 rounded-full text-base bg-green-500/20 text-green-400">
-                    Yes, ship this! ✓
-                  </span>
-                </div>
-                <div className="bg-[#7480ff] text-white font-medium px-3 py-1 rounded-lg">
-                  48
-                </div>
-              </div>
-              <div className="bg-gray-800/50 rounded-xl p-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="text-white">A new pricing table</span>
-                  <span className="px-2 rounded-full text-base bg-blue-500/20 text-blue-400">
-                    Maybe ship this 🤔
-                  </span>
-                </div>
-                <div className="bg-[#7480ff] text-white font-medium px-3 py-1 rounded-lg">
-                  12
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+    <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 md:pb-28">
+      <Reveal>
+        <Card className="rounded-2xl bg-gradient-to-r from-[#2b3050] to-primary px-6 py-16 text-center text-primary-foreground md:py-24">
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Ready to build what your users really want?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-white/80 md:text-xl">
+            Start collecting votes and shape your product roadmap today.
+          </p>
+          <CreateBoardButton className="mt-8 h-12 bg-white px-7 text-base text-primary hover:bg-white/90" />
+        </Card>
+      </Reveal>
     </section>
   );
 }
-
-

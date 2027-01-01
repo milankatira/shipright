@@ -36,7 +36,13 @@ export function getOwnedBoards(userId: string) {
   return prisma.post.findMany({
     where: { authorId: userId },
     orderBy: { createdAt: "desc" },
-    select: { id: true, title: true, url: true },
+    select: {
+      id: true,
+      title: true,
+      url: true,
+      theme: true,
+      _count: { select: { features: true } },
+    },
   });
 }
 
