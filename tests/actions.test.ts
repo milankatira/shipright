@@ -15,6 +15,9 @@ vi.mock("@clerk/nextjs/server", () => ({
     },
 }));
 
+// Outside a request there is no response to wait for, so run the work at once.
+vi.mock("next/server", () => ({ after: (task: () => unknown) => void task() }));
+
 const testUrl = process.env.TEST_DATABASE_URL;
 
 describe.skipIf(!testUrl)("server actions", () => {

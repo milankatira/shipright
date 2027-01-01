@@ -1,37 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import Link from "next/link";
-import { useAuth } from "@clerk/nextjs";
+import { usePathname } from "next/navigation";
+import { useAuth, useClerk, UserButton } from "@clerk/nextjs";
 import { Plus } from "lucide-react";
 import { createFeature, setVote } from "@/action/features.action";
 import { FeatureCard } from "@/components/feature-card";
 import { FeatureForm } from "@/components/feature-form";
 import { FeatureTabs, filterFeatures, type FeatureFilter } from "@/components/feature-tabs";
-import { SignInDialog } from "@/components/sign-in-dialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { themeStyles } from "@/lib/board-themes";
 import type { Board, VotableFeature } from "@/lib/queries";
+import { session } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import type { FeatureFormData } from "@/lib/validation";
 
 interface BoardViewProps {
   board: Board;
   initialFeatures: VotableFeature[];
+  /** Whether the server rendered this page for a signed-in user. */
+  initiallySignedIn: boolean;
 }
 
-export function BoardView({ board, initialFeatures }: BoardViewProps) {
+export function BoardView({ board, initialFeatures, initiallySignedIn }: BoardViewProps) {
   const [features, setFeatures] = useState(initialFeatures);
   const [pendingVotes, setPendingVotes] = useState<ReadonlySet<string>>(new Set());
   const [filter, setFilter] = useState<FeatureFilter>("ALL");
-  const [showSignIn, setShowSignIn] = useState(false);
-  const { userId } = useAuth();
+  const { isLoaded, userId } = useAuth();
+  const { openSignIn } = useClerk();
   const { toast } = useToast();
-  const styles = themeStyles[board.theme];
+  const pathname = usePathname();
+  const isSignedIn = isLoaded ? Boolean(userId) : initiallySignedIn;
   const draftKey = `draft:${board.id}`;
+  const voteKey = `vote:${board.id}`;
   const visible = filterFeatures(features, filter);
+
+  /** Opens the login popup over the board and comes back to it afterwards. */
+  const signIn = () =>
+    openSignIn({
+      withSignUp: true,
+      forceRedirectUrl: pathname,
+      signUpForceRedirectUrl: pathname,
+    });
 
   const updateFeature = (id: string, change: Partial<VotableFeature>) =>
     setFeatures((prev) =>
@@ -39,14 +53,9 @@ export function BoardView({ board, initialFeatures }: BoardViewProps) {
     );
 
   const handleSubmit = async (data: FeatureFormData) => {
-    if (!userId) {
-      // Keep what they wrote: signing in leaves this page.
-      try {
-        sessionStorage.setItem(draftKey, JSON.stringify(data));
-      } catch {
-        // Storage can be blocked. They can still sign in.
-      }
-      setShowSignIn(true);
+    if (!isSignedIn) {
+      session.set(draftKey, JSON.stringify(data));
+      signIn();
       return false;
     }
 
@@ -67,8 +76,9 @@ export function BoardView({ board, initialFeatures }: BoardViewProps) {
   };
 
   const handleVote = async (feature: VotableFeature) => {
-    if (!userId) {
-      setShowSignIn(true);
+    if (!isSignedIn) {
+      session.set(voteKey, feature.id);
+      signIn();
       return;
     }
     if (pendingVotes.has(feature.id)) return;
@@ -98,27 +108,60 @@ export function BoardView({ board, initialFeatures }: BoardViewProps) {
     }
   };
 
+  // Finish the vote that made the visitor sign in.
+  const finishVote = useEffectEvent(() => {
+    const id = session.take(voteKey);
+    const feature = features.find((item) => item.id === id);
+    if (feature && !feature.hasVoted) void handleVote(feature);
+  });
+  useEffect(() => {
+    if (!initiallySignedIn) return;
+    const timer = setTimeout(finishVote);
+    return () => clearTimeout(timer);
+  }, [initiallySignedIn]);
+
   return (
-    <div className={cn("flex min-h-svh flex-col", styles.page, styles.text)}>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 md:py-14">
-        <header className="flex flex-wrap items-end justify-between gap-4">
+    <div
+      style={themeStyles[board.theme]}
+      className="flex min-h-svh flex-col bg-background text-foreground"
+    >
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 md:py-12">
+        <header className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h1 className="break-words text-3xl font-bold tracking-tight md:text-4xl">
               {board.title}
             </h1>
-            <p className={cn("mt-2", styles.muted)}>
+            <p className="mt-2 text-muted-foreground">
               Vote for what should be built next.
             </p>
           </div>
-          {board.allowUserToCreateFeature && (
-            <Button asChild className={cn("h-11 lg:hidden", styles.button)}>
-              <a href="#suggest">
-                <Plus aria-hidden />
-                Suggest a feature
-              </a>
-            </Button>
-          )}
+          <div className="flex h-9 shrink-0 items-center">
+            {isSignedIn ? (
+              <UserButton fallback={<Skeleton className="size-7 rounded-full" />} />
+            ) : (
+              <Button
+                variant="outline"
+                className="shadow-none"
+                onClick={() => {
+                  // They only asked to sign in, so drop any earlier vote.
+                  session.take(voteKey);
+                  signIn();
+                }}
+              >
+                Sign in
+              </Button>
+            )}
+          </div>
         </header>
+
+        {board.allowUserToCreateFeature && (
+          <Button asChild className="mt-5 h-11 lg:hidden">
+            <a href="#suggest">
+              <Plus aria-hidden />
+              Suggest a feature
+            </a>
+          </Button>
+        )}
 
         <div
           className={cn(
@@ -128,30 +171,20 @@ export function BoardView({ board, initialFeatures }: BoardViewProps) {
         >
           <section aria-label="Feature requests" className="min-w-0">
             {features.length > 0 && (
-              <FeatureTabs
-                features={features}
-                value={filter}
-                onChange={setFilter}
-                className={styles.tabs}
-                tabClassName={styles.tab}
-              />
+              <FeatureTabs features={features} value={filter} onChange={setFilter} />
             )}
             {visible.length > 0 ? (
               <ul className="mt-4 space-y-3">
                 {visible.map((feature) => (
                   <li key={feature.id} className="duration-300 animate-in fade-in">
-                    <FeatureCard
-                      feature={feature}
-                      styles={styles}
-                      onVote={() => handleVote(feature)}
-                    />
+                    <FeatureCard feature={feature} onVote={() => handleVote(feature)} />
                   </li>
                 ))}
               </ul>
             ) : (
-              <Card className={cn("border border-dashed p-10 text-center shadow-none", styles.card, styles.text)}>
+              <Card className="border border-dashed p-10 text-center shadow-none">
                 <h2 className="font-semibold">No requests yet</h2>
-                <p className={cn("mt-1 text-sm", styles.muted)}>
+                <p className="mt-1 text-sm text-muted-foreground">
                   {board.allowUserToCreateFeature
                     ? "Be the first to suggest something."
                     : "Check back soon to vote on what's next."}
@@ -161,33 +194,26 @@ export function BoardView({ board, initialFeatures }: BoardViewProps) {
           </section>
 
           {board.allowUserToCreateFeature && (
-            <Card
-              id="suggest"
-              className={cn("scroll-mt-6 border p-5 shadow-none lg:sticky lg:top-6", styles.card, styles.text)}
-            >
+            <Card id="suggest" className="scroll-mt-6 border p-5 shadow-none lg:sticky lg:top-6">
               <h2 className="text-lg font-semibold">Suggest a feature</h2>
-              <p className={cn("mb-5 mt-1 text-sm", styles.muted)}>
+              <p className="mb-5 mt-1 text-sm text-muted-foreground">
                 Others can vote on it once it&apos;s added.
               </p>
               <FeatureForm
                 submitLabel="Add suggestion"
                 onSubmit={handleSubmit}
                 draftKey={draftKey}
-                inputClassName={styles.input}
-                errorClassName={styles.error}
-                buttonClassName={styles.button}
               />
             </Card>
           )}
         </div>
       </main>
-      <footer className={cn("px-4 py-6 text-center text-sm", styles.muted)}>
+      <footer className="px-4 py-6 text-center text-sm text-muted-foreground">
         Powered by{" "}
-        <Link href="/" className={cn("font-medium underline underline-offset-4", styles.text)}>
+        <Link href="/" className="font-medium text-foreground underline underline-offset-4">
           Shipright
         </Link>
       </footer>
-      <SignInDialog open={showSignIn} onOpenChange={setShowSignIn} />
     </div>
   );
 }

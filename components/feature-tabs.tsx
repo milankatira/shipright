@@ -2,7 +2,6 @@
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { featureStatuses, featureTags } from "@/lib/feature-status";
-import { cn } from "@/lib/utils";
 import type { FeatureTag } from "@/lib/validation";
 
 export type FeatureFilter = FeatureTag | "ALL";
@@ -20,8 +19,6 @@ interface FeatureTabsProps {
   features: { tag: FeatureTag }[];
   value: FeatureFilter;
   onChange: (value: FeatureFilter) => void;
-  className?: string;
-  tabClassName?: string;
 }
 
 /** Filters requests by status. Statuses without requests are left out. */
@@ -29,8 +26,6 @@ export function FeatureTabs({
   features,
   value,
   onChange,
-  className,
-  tabClassName,
 }: FeatureTabsProps) {
   const used = featureTags.filter(
     (tag) => tag === value || features.some((feature) => feature.tag === tag),
@@ -40,15 +35,15 @@ export function FeatureTabs({
   return (
     <Tabs value={value} onValueChange={(next) => onChange(next as FeatureFilter)}>
       <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <TabsList aria-label="Filter by status" className={cn("h-10", className)}>
+        <TabsList aria-label="Filter by status" className="h-10">
           {options.map((option) => (
             <TabsTrigger
               key={option}
               value={option}
-              className={cn("h-8 gap-1.5 shadow-none", tabClassName)}
+              className="h-8 gap-1.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
               {option === "ALL" ? "All" : featureStatuses[option].label}
-              <span className="tabular-nums opacity-70">
+              <span className="tabular-nums">
                 {filterFeatures(features, option).length}
               </span>
             </TabsTrigger>

@@ -14,9 +14,15 @@ export const themeSchema = z.enum([
   "LIGHT",
   "DARK",
   "CUPCAKE",
+  "VALENTINE",
   "RETRO",
-  "AQUA",
+  "NORD",
   "CYBERPUNK",
+  "AQUA",
+  "DRACULA",
+  "SYNTHWAVE",
+  "FOREST",
+  "COFFEE",
 ]);
 
 export const featureTagSchema = z.enum([

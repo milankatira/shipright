@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { z } from "zod";
 import { ensureUser, requireUserId } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -72,7 +73,8 @@ export async function setVote(
   const userId = await requireUserId();
   const id = idSchema.parse(featureId);
   const hasVoted = z.boolean().parse(voted);
-  await ensureUser(userId);
+  // Looking up a new user in Clerk can take seconds, and the vote does not need it.
+  after(() => ensureUser(userId));
 
   for (let attempt = 0; ; attempt++) {
     try {

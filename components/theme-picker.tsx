@@ -1,7 +1,7 @@
 "use client";
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { themes, themeStyles } from "@/lib/board-themes";
+import { palettes, themes } from "@/lib/board-themes";
 import { cn } from "@/lib/utils";
 import type { Theme } from "@/lib/validation";
 
@@ -20,10 +20,10 @@ export function ThemePicker({ value, onChange, compact }: ThemePickerProps) {
       // Radix sends "" when the active item is pressed again; keep the theme.
       onValueChange={(next) => next && onChange(next as Theme)}
       aria-label="Board theme"
-      className={cn(compact ? "gap-1" : "grid grid-cols-2 gap-2")}
+      className={cn(compact ? "flex-wrap justify-start gap-1" : "grid grid-cols-2 gap-2")}
     >
       {themes.map((theme) => {
-        const { label, preview } = themeStyles[theme];
+        const { label, page, accent } = palettes[theme];
         return (
           <ToggleGroupItem
             key={theme}
@@ -40,11 +40,11 @@ export function ThemePicker({ value, onChange, compact }: ThemePickerProps) {
             <span
               aria-hidden
               className="flex size-6 shrink-0 items-center justify-center rounded-full border border-black/15"
-              style={{ backgroundColor: preview.page }}
+              style={{ backgroundColor: page }}
             >
               <span
                 className="size-2.5 rounded-full"
-                style={{ backgroundColor: preview.accent }}
+                style={{ backgroundColor: accent }}
               />
             </span>
             {!compact && <span className="text-sm">{label}</span>}

@@ -36,6 +36,7 @@ export default async function BoardPage({ params }: PageProps) {
       key={userId ?? "anonymous"}
       board={board}
       initialFeatures={features}
+      initiallySignedIn={Boolean(userId)}
     />
   );
 }

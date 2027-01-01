@@ -1,114 +1,211 @@
 import type { Theme } from "@/lib/validation";
 
-export interface ThemeStyle {
+interface Palette {
   label: string;
-  /** Colors for the small preview in the theme picker. */
-  preview: { page: string; accent: string };
   page: string;
   card: string;
+  border: string;
   text: string;
   muted: string;
-  input: string;
-  error: string;
-  button: string;
-  vote: string;
-  voted: string;
-  tabs: string;
-  tab: string;
+  accent: string;
+  onAccent: string;
+  dark?: boolean;
 }
 
-export const themeStyles: Record<Theme, ThemeStyle> = {
+// Adapted from the daisyUI themes of the same names, with text and accent
+// colors adjusted until every pair is readable (see tests/themes.test.ts).
+export const palettes: Record<Theme, Palette> = {
   LIGHT: {
     label: "Light",
-    preview: { page: "#f9fafb", accent: "#4f46e5" },
-    page: "bg-gray-50",
-    card: "bg-white border-gray-200",
-    text: "text-gray-900",
-    muted: "text-gray-600",
-    input: "bg-white border-gray-300 text-gray-900 placeholder:text-gray-500",
-    error: "text-red-700",
-    button: "bg-indigo-600 hover:bg-indigo-700 text-white",
-    vote: "bg-white border-gray-300 text-gray-800 hover:bg-gray-100",
-    voted: "bg-indigo-600 border-indigo-600 text-white hover:bg-indigo-700",
-    tabs: "bg-gray-200/70 text-gray-600",
-    tab: "data-[state=active]:bg-white data-[state=active]:text-gray-900",
+    page: "#f3f4fb",
+    card: "#ffffff",
+    border: "#dcdff0",
+    text: "#15182d",
+    muted: "#555a75",
+    accent: "#4f46e5",
+    onAccent: "#ffffff",
   },
   DARK: {
     label: "Dark",
-    preview: { page: "#191e24", accent: "#7480ff" },
-    page: "bg-[#191e24]",
-    card: "bg-[#1f262e] border-white/10",
-    text: "text-gray-100",
-    muted: "text-gray-400",
-    input: "bg-[#191e24] border-white/20 text-gray-100 placeholder:text-gray-400",
-    error: "text-red-300",
-    button: "bg-[#7480ff] hover:bg-[#8b95ff] text-black",
-    vote: "bg-[#262d36] border-white/10 text-gray-200 hover:bg-[#2f3741]",
-    voted: "bg-[#7480ff] border-[#7480ff] text-black hover:bg-[#8b95ff]",
-    tabs: "bg-white/5 text-gray-400",
-    tab: "data-[state=active]:bg-white/10 data-[state=active]:text-gray-100",
+    page: "#0e1016",
+    card: "#181b24",
+    border: "#2d3240",
+    text: "#eef0f6",
+    muted: "#a4abbd",
+    accent: "#8b93ff",
+    onAccent: "#0d1020",
+    dark: true,
   },
   CUPCAKE: {
     label: "Cupcake",
-    preview: { page: "#faf7f7", accent: "#75cdcd" },
-    page: "bg-[#faf7f7]",
-    card: "bg-white border-[#ece3e3]",
-    text: "text-gray-800",
-    muted: "text-gray-600",
-    input: "bg-white border-[#dccfcf] text-gray-800 placeholder:text-gray-500",
-    error: "text-red-700",
-    button: "bg-[#75cdcd] hover:bg-[#65bdbd] text-gray-900",
-    vote: "bg-white border-[#dccfcf] text-gray-800 hover:bg-[#f6f0f0]",
-    voted: "bg-[#75cdcd] border-[#75cdcd] text-gray-900 hover:bg-[#65bdbd]",
-    tabs: "bg-[#efe7e7] text-gray-600",
-    tab: "data-[state=active]:bg-white data-[state=active]:text-gray-900",
+    page: "#fbf3ee",
+    card: "#ffffff",
+    border: "#efdcd1",
+    text: "#291334",
+    muted: "#6b5a72",
+    accent: "#0f767c",
+    onAccent: "#ffffff",
+  },
+  VALENTINE: {
+    label: "Valentine",
+    page: "#fae7f4",
+    card: "#fff7fc",
+    border: "#efc6de",
+    text: "#4a1d2c",
+    muted: "#7a475b",
+    accent: "#c4365a",
+    onAccent: "#ffffff",
   },
   RETRO: {
     label: "Retro",
-    preview: { page: "#fef3c7", accent: "#b45309" },
-    page: "bg-amber-50",
-    card: "bg-white border-amber-200",
-    text: "text-gray-800",
-    muted: "text-amber-900",
-    input: "bg-white border-amber-300 text-gray-900 placeholder:text-gray-500",
-    error: "text-red-700",
-    button: "bg-amber-700 hover:bg-amber-800 text-white",
-    vote: "bg-amber-100 border-amber-200 text-amber-900 hover:bg-amber-200",
-    voted: "bg-amber-700 border-amber-700 text-white hover:bg-amber-800",
-    tabs: "bg-amber-100 text-amber-900",
-    tab: "data-[state=active]:bg-white data-[state=active]:text-amber-950",
+    page: "#f1e7cf",
+    card: "#fffaee",
+    border: "#dac9a0",
+    text: "#2b2422",
+    muted: "#65574a",
+    accent: "#b4472a",
+    onAccent: "#ffffff",
   },
-  AQUA: {
-    label: "Aqua",
-    preview: { page: "#cffafe", accent: "#0e7490" },
-    page: "bg-cyan-50",
-    card: "bg-white border-cyan-200",
-    text: "text-gray-800",
-    muted: "text-cyan-900",
-    input: "bg-white border-cyan-300 text-gray-900 placeholder:text-gray-500",
-    error: "text-red-700",
-    button: "bg-cyan-700 hover:bg-cyan-800 text-white",
-    vote: "bg-cyan-100 border-cyan-200 text-cyan-900 hover:bg-cyan-200",
-    voted: "bg-cyan-700 border-cyan-700 text-white hover:bg-cyan-800",
-    tabs: "bg-cyan-100 text-cyan-900",
-    tab: "data-[state=active]:bg-white data-[state=active]:text-cyan-950",
+  NORD: {
+    label: "Nord",
+    page: "#eceff4",
+    card: "#ffffff",
+    border: "#d3dae6",
+    text: "#2e3440",
+    muted: "#525d73",
+    accent: "#4a6d99",
+    onAccent: "#ffffff",
   },
   CYBERPUNK: {
     label: "Cyberpunk",
-    preview: { page: "#4c1d95", accent: "#d8b4fe" },
-    page: "bg-violet-950",
-    card: "bg-violet-900 border-violet-700",
-    text: "text-violet-50",
-    muted: "text-violet-200",
-    input:
-      "bg-violet-950 border-violet-600 text-violet-50 placeholder:text-violet-300",
-    error: "text-red-300",
-    button: "bg-purple-300 hover:bg-purple-200 text-violet-950",
-    vote: "bg-violet-800 border-violet-600 text-violet-100 hover:bg-violet-700",
-    voted: "bg-purple-300 border-purple-300 text-violet-950 hover:bg-purple-200",
-    tabs: "bg-violet-900 text-violet-200",
-    tab: "data-[state=active]:bg-violet-700 data-[state=active]:text-white",
+    page: "#0c0b18",
+    card: "#171529",
+    border: "#3a3563",
+    text: "#f7f5ff",
+    muted: "#b3aed3",
+    accent: "#fcee0a",
+    onAccent: "#14120a",
+    dark: true,
+  },
+  AQUA: {
+    label: "Aqua",
+    page: "#06263a",
+    card: "#0b344d",
+    border: "#1d5573",
+    text: "#ecf9ff",
+    muted: "#a9cbdc",
+    accent: "#2dd4e0",
+    onAccent: "#04262b",
+    dark: true,
+  },
+  DRACULA: {
+    label: "Dracula",
+    page: "#282a36",
+    card: "#343746",
+    border: "#4d5168",
+    text: "#f8f8f2",
+    muted: "#c3c7dc",
+    accent: "#ff79c6",
+    onAccent: "#282a36",
+    dark: true,
+  },
+  SYNTHWAVE: {
+    label: "Synthwave",
+    page: "#1a103d",
+    card: "#261a55",
+    border: "#463683",
+    text: "#f9f7fd",
+    muted: "#bdb1e3",
+    accent: "#e779c1",
+    onAccent: "#1a103d",
+    dark: true,
+  },
+  FOREST: {
+    label: "Forest",
+    page: "#111915",
+    card: "#19241f",
+    border: "#30443a",
+    text: "#e6efe9",
+    muted: "#a3b7ac",
+    accent: "#1eb854",
+    onAccent: "#04140a",
+    dark: true,
+  },
+  COFFEE: {
+    label: "Coffee",
+    page: "#20161f",
+    card: "#2c1f2a",
+    border: "#4d3948",
+    text: "#f0dfc4",
+    muted: "#c6ad8e",
+    accent: "#db924b",
+    onAccent: "#20161f",
+    dark: true,
   },
 };
 
-export const themes = Object.keys(themeStyles) as Theme[];
+export const themes = Object.keys(palettes) as Theme[];
+
+const channels = (hex: string) =>
+  [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
+
+/** Blends `amount` (0 to 1) of one color into another. */
+export function mix(color: string, into: string, amount: number): string {
+  const from = channels(color);
+  return `#${channels(into)
+    .map((value, i) => Math.round(value + (from[i] - value) * amount))
+    .map((value) => value.toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+/** Converts a hex color to the "h s% l%" form the shadcn variables use. */
+function toHsl(hex: string): string {
+  const [r, g, b] = channels(hex).map((value) => value / 255);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+  const lightness = (max + min) / 2;
+  const saturation = delta && delta / (1 - Math.abs(2 * lightness - 1));
+  let hue = 0;
+  if (delta) {
+    if (max === r) hue = ((g - b) / delta + 6) % 6;
+    else if (max === g) hue = (b - r) / delta + 2;
+    else hue = (r - g) / delta + 4;
+  }
+  const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
+  return `${(hue * 60).toFixed(1)} ${percent(saturation)} ${percent(lightness)}`;
+}
+
+/** The subtle fill behind tabs and hovered buttons. */
+export const subtleFill = ({ text, page }: Palette) => mix(text, page, 0.07);
+
+function toStyle(palette: Palette): React.CSSProperties {
+  const { page, card, border, text, muted, accent, onAccent, dark } = palette;
+  const colors = {
+    background: page,
+    foreground: text,
+    card,
+    "card-foreground": text,
+    primary: accent,
+    "primary-foreground": onAccent,
+    secondary: subtleFill(palette),
+    "secondary-foreground": text,
+    muted: subtleFill(palette),
+    "muted-foreground": muted,
+    accent: subtleFill(palette),
+    "accent-foreground": text,
+    destructive: dark ? "#ffb4b4" : "#a61b1b",
+    border,
+    input: mix(text, border, 0.2),
+    ring: accent,
+  };
+  const variables = Object.fromEntries(
+    Object.entries(colors).map(([name, hex]) => [`--${name}`, toHsl(hex)]),
+  );
+  return { ...variables, colorScheme: dark ? "dark" : "light" };
+}
+
+/** Put on a wrapper: every shadcn component inside takes the theme's colors. */
+export const themeStyles = Object.fromEntries(
+  themes.map((theme) => [theme, toStyle(palettes[theme])]),
+) as Record<Theme, React.CSSProperties>;
